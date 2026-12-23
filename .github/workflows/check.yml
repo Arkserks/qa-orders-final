@@ -15,3 +15,10 @@ jobs:
 
       - name: Найти программу
         run: ls orders.py
+
+      - name: Собрать образ
+        run: docker build -t qa-orders:lesson .
+
+      - name: Запустить расчет
+        run: docker run --rm qa-orders:lesson python orders.py
+        
