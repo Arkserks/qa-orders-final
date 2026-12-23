@@ -1,0 +1,14 @@
+stages:
+  - test
+
+checkout-test:
+  stage: test
+  image: python:3.13-slim
+  script:
+    - python -m pip install pytest==9.2.0 pytest-html==4.2.0
+    - python -m pytest -q test_checkout.py --html=report.html --self-contained-html
+
+  artifacts:
+    when: always
+    paths:
+      - report.html
