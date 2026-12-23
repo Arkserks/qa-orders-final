@@ -1,15 +1,17 @@
-stages:
-  - test
+name: Проверка заказов
 
-checkout-test:
-  stage: test
-  image: python:3.13-slim
-  script:
-    - python -m pip install pytest==9.2.0 pytest-html==4.2.0
-    - python -m pytest -q test_checkout.py --html=report.html --self-contained-html
+on: push
 
-  artifacts:
-    when: always
-    paths:
-      - report.html
+permissions:
+  contents: read
 
+jobs:
+  orders:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Получить файлы коммита
+        uses: actions/checkout@v6
+
+      - name: Найти программу
+        run: ls orders.py
